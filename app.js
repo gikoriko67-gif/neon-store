@@ -2,51 +2,15 @@
   const cfg = window.SITE_CONFIG || {};
   const $ = (s) => document.querySelector(s);
   const format = (n) => new Intl.NumberFormat('ru-RU', {maximumFractionDigits:2}).format(n);
-  const dialog = $('#payment-dialog');
   let toastTimer;
   function toast(message) {
     const el = $('#toast'); el.textContent = message; el.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
   }
   document.querySelectorAll('[data-store-name]').forEach(el => el.textContent = cfg.storeName || 'NEON STORE');
-  document.querySelectorAll('[data-product-name]').forEach(el => el.textContent = cfg.productName || 'Мой мод');
   document.querySelectorAll('[data-rate]').forEach(el => el.textContent = cfg.exchangeRateRub || 90);
   $('[data-support-link]').href = cfg.supportTelegram || '#';
-  $('#support-link').href = cfg.supportTelegram || '#';
   $('#year').textContent = new Date().getFullYear();
-  $('[data-usdt-price]').textContent = `${cfg.productUsdtPrice || '5.00'} USDT`;
-  $('#wallet-address').textContent = cfg.usdtWalletAddress || 'АДРЕС НЕ НАСТРОЕН';
-
-  function openPayment(kind) {
-    const isUsdt = kind === 'usdt';
-    $('#modal-title').textContent = isUsdt ? 'Оплата USDT' : 'Оплата Telegram Stars';
-    $('#modal-description').textContent = isUsdt
-      ? 'Отправьте точную сумму в сети TRC20 на указанный адрес. Перед переводом обязательно проверьте реквизиты.'
-      : 'Откройте Telegram по платёжной ссылке и следуйте инструкциям.';
-    $('#usdt-details').classList.toggle('hidden', !isUsdt);
-    $('#stars-details').classList.toggle('hidden', isUsdt);
-    const payLink = $('#payment-link');
-    if (isUsdt) {
-      payLink.classList.add('hidden');
-    } else if (cfg.starsPaymentUrl) {
-      payLink.href = cfg.starsPaymentUrl; payLink.classList.remove('hidden');
-    } else {
-      payLink.classList.add('hidden');
-      $('#modal-description').textContent += ' Ссылка оплаты ещё не настроена — свяжитесь с поддержкой.';
-    }
-    dialog.showModal();
-  }
-  document.querySelectorAll('[data-pay]').forEach(btn => btn.addEventListener('click', () => { if (btn.dataset.pay === 'stars') { window.location.href = 'neurogram-stars-payment.html'; return; } openPayment(btn.dataset.pay); }));
-  const productUsdtButton = $('#product-usdt-pay');
-  if (productUsdtButton) productUsdtButton.addEventListener('click', () => { window.location.href = 'neurogram-payment.html'; });
-  $('[data-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  $('#copy-address').addEventListener('click', async () => {
-    const address = cfg.usdtWalletAddress || '';
-    if (!address) return toast('Сначала укажите адрес кошелька в config.js');
-    try { await navigator.clipboard.writeText(address); toast('Адрес скопирован'); }
-    catch { toast('Не удалось скопировать — выдели адрес вручную'); }
-  });
 
   const amount = $('#amount'), result = $('#rub-result');
   function calculate() {

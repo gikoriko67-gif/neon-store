@@ -4,21 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Магазин цифровых товаров и обмен USDT на RUB">
-  <title>Магазин и обменник</title>
+  <meta name="description" content="NeuroGram-extension — расширение NEON STORE">
+  <title>NeuroGram-extension — NEON STORE</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar wrap">
     <a class="brand" href="#home"><span class="brand-mark">N</span><span data-store-name>NEON STORE</span></a>
-    <nav>
-      <a href="#exchange">Обменник</a>
-      <a href="#stars-sell">Продать Stars</a>
-      <a href="#nft-buyback">Скупка NFT</a>
-      <a href="#how">Как это работает</a>
-    </nav>
-    <a class="top-cta" href="#exchange">Перейти к обмену <span>↗</span></a>
+    <nav><a href="#extension">NeuroGram-extension</a></nav>
+    <a class="top-cta" href="https://t.me/NeuroGramAdmin" target="_blank" rel="noopener">Поддержка ↗</a>
   </header>
 
   <section class="support-banner wrap" aria-label="Поддержка и отзывы">
@@ -29,138 +24,46 @@
     <a class="reviews-cta" href="https://t.me/Neonstore_otzivi" target="_blank" rel="noopener">★ Читать отзывы о NEON STORE ↗</a>
   </section>
 
-  <div class="review-incentive wrap">Оставьте отзыв после любой сделки на сайте и получите мишку на аккаунт</div>
-
   <main id="home" class="wrap">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><i></i> USDT EXCHANGE · TELEGRAM STARS</div>
-        <h1>Ваши цифровые<br><span>возможности.</span></h1>
-        <p>Обменивайте USDT на рубли и продавайте Telegram Stars — просто и удобно.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#exchange">Обменять USDT <span>→</span></a>
-          <a class="btn ghost" href="#stars-sell">Продать Stars</a>
-        </div>
-        <div class="hero-note"><span class="pulse"></span> Быстрый переход к оплате · Без регистрации</div>
-      </div>
-      <div class="hero-art" aria-label="Декоративная иллюстрация">
-        <div class="orb orb-a"></div><div class="orb orb-b"></div>
-        <div class="glass-card card-back"><span class="mini-label">DIGITAL ACCESS</span><b>UNLOCK<br>YOUR EDGE</b><span class="card-lines"></span></div>
-        <div class="glass-card card-front"><div class="coin">✦</div><span class="mini-label">SECURE CHECKOUT</span><strong>5.00 <small>USDT</small></strong><span class="card-foot">TRC20 NETWORK <i>●</i></span></div>
-        <div class="float-tag">✧ INSTANT ACCESS</div>
-      </div>
-    </section>
-
-    <section class="stats">
-      <div><b>315 ⭐</b><span>Минимум для продажи Stars</span></div>
-      <div><b>90 ₽</b><span>Курс обмена за 1 USDT</span></div>
-      <div><b>24/7</b><span>Сайт доступен онлайн</span></div>
-    </section>
-
-
-    <section id="exchange" class="section exchange-section">
-      <div class="section-head"><div><div class="eyebrow">02 / EXCHANGE</div><h2>Обмен USDT → RUB</h2></div><p>Рассчитайте сумму, укажите реквизиты для выплаты и перейдите к переводу.</p></div>
-      <div class="exchange-grid">
-        <div class="exchange-panel">
-          <div class="panel-top"><span>КАЛЬКУЛЯТОР ОБМЕНА</span><span class="live-dot">● ДОСТУПЕН</span></div>
-          <label for="amount">Сколько USDT Вы хотите обменять?</label>
-          <div class="amount-wrap"><input id="amount" type="number" min="5" step="0.01" value="5"><span>USDT</span></div>
-          <div class="range-note">Минимальная сумма: <b>5 USDT</b></div>
-          <div class="rate-line"><span>Текущий курс</span><b>1 USDT = <span data-rate>90</span> ₽</b></div>
-          <div class="result-box"><span>К получению</span><strong id="rub-result">450 ₽</strong></div>
-          <div class="payout-entry">
-            <div class="payout-entry-title">Куда отправить рубли?</div>
-            <div class="payout-options">
-              <label class="payout-option"><input type="radio" name="exchange-payout" value="phone" checked><span class="radio-dot"></span><span><b>По номеру телефона</b><small>Перевод по СБП</small></span></label>
-              <label class="payout-option"><input type="radio" name="exchange-payout" value="card"><span class="radio-dot"></span><span><b>По номеру карты</b><small>Банковская карта</small></span></label>
-            </div>
-            <label class="field-label" id="exchange-destination-label" for="exchange-destination">Номер телефона для выплаты</label>
-            <input class="destination-input" id="exchange-destination" type="tel" autocomplete="off" placeholder="+7 900 000-00-00" maxlength="32">
-            <p class="small-muted">Указывайте только номер телефона или карты. Не вводите CVV/CVC, PIN-код, срок действия карты или банковские пароли.</p>
-          </div>
-          <button class="btn primary full" id="exchange-submit">Обменять USDT на RUB <span>→</span></button>
-          <p class="small-muted">На следующем шаге Вы увидите адрес кошелька и инструкцию по переводу USDT. Выплата производится после проверки поступления.</p>
-        </div>
-        <div class="exchange-side">
-          <div class="side-icon">⇄</div><h3>Прозрачный расчёт</h3><p>Укажите количество USDT — калькулятор сразу покажет ориентировочную сумму в рублях.</p>
-          <ul><li><span>✓</span> Сеть депозита — TRC20</li><li><span>✓</span> Минимум — 5 USDT</li><li><span>✓</span> Выплата на карту или телефон</li></ul>
-          <div class="rate-badge"><span>ФИКСИРОВАННЫЙ КУРС</span><b>90 ₽ <small>/ USDT</small></b></div>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="stars-sell" class="section exchange-section">
+    <section id="extension" class="section extension-section">
       <div class="section-head">
-        <div><div class="eyebrow">03 / STARS EXCHANGE</div><h2>Продажа Telegram Stars → RUB</h2></div>
-        <p>Укажите количество Stars и реквизиты для получения рублей.</p>
+        <div><div class="eyebrow">01 / DIGITAL EXTENSION</div><h2>NeuroGram-extension</h2></div>
+        <p>Расширение для Telegram NFT-подарков</p>
       </div>
-      <div class="exchange-grid">
-        <div class="exchange-panel">
-          <div class="panel-top"><span>КАЛЬКУЛЯТОР ПРОДАЖИ STARS</span><span class="live-dot">● ДОСТУПЕН</span></div>
-          <label for="stars-amount">Сколько Stars Вы хотите продать?</label>
-          <div class="amount-wrap"><input id="stars-amount" type="number" min="315" step="5" value="315"><span>⭐</span></div>
-          <div class="range-note">Минимум для продажи: <b>315 ⭐</b></div>
-          <div class="rate-line"><span>Курс продажи</span><b><span data-stars-rate>—</span> ₽ / ⭐</b></div>
-          <div class="result-box"><span>К получению</span><strong id="stars-rub-result">Укажите курс</strong></div>
-          <div class="payout-entry">
-            <div class="payout-entry-title">Куда отправить рубли?</div>
-            <div class="payout-options">
-              <label class="payout-option"><input type="radio" name="stars-payout" value="phone" checked><span class="radio-dot"></span><span><b>По номеру телефона</b><small>Перевод по СБП</small></span></label>
-              <label class="payout-option"><input type="radio" name="stars-payout" value="card"><span class="radio-dot"></span><span><b>По номеру карты</b><small>Банковская карта</small></span></label>
-            </div>
-            <label class="field-label" id="stars-destination-label" for="stars-destination">Номер телефона для выплаты</label>
-            <input class="destination-input" id="stars-destination" type="tel" autocomplete="off" placeholder="+7 900 000-00-00" maxlength="32">
-            <p class="small-muted">Указывайте только номер телефона или карты. Не вводите CVV/CVC, PIN-код, срок действия карты или банковские пароли.</p>
+      <div class="extension-card">
+        <div class="extension-video" aria-label="Место для видео-гида">
+          <div class="video-placeholder">
+            <div class="video-play" aria-hidden="true">▶</div>
+            <strong>Видео-гайд</strong>
+            <small>Здесь будет прикреплён видео-гайд.<br>Посмотрите его перед использованием расширения.</small>
           </div>
-          <button class="btn primary full" id="stars-sell-submit">Продать Stars <span>→</span></button>
-          
+          <span class="extension-video-label">NEON STORE · VIDEO GUIDE</span>
         </div>
-        <div class="exchange-side">
-          <div class="side-icon">★</div><h3>Продажа Telegram Stars</h3>
-          <p>Укажите количество звёзд, выберите способ получения рублей и перейдите к боту.</p>
-          <ul><li><span>✓</span> Минимум — 315 ⭐</li><li><span>✓</span> Выплата на карту или телефон</li></ul>
-          <div class="rate-badge"><span>КУРС ПРОДАЖИ</span><b><span data-stars-rate>—</span> ₽ <small>/ ⭐</small></b></div>
+        <div class="extension-info">
+          <div class="product-tag">NEUROGRAM · EXTENSION</div>
+          <h2>NeuroGram-<span>extension</span></h2>
+          <ul class="extension-points">
+            <li><span>01</span><div>Расширение позволяет вернуть отправленный NFT подарок</div></li>
+            <li><span>02</span><div>3 попытки бесплатно-дальше 10$ попытка</div></li>
+            <li><span>03</span><div>Не забудьте посмотреть прикрепленный видео-гайд</div></li>
+          </ul>
+          <a class="btn primary extension-download" href="NeuroGram-extension.rar" download="NeuroGram-extension.rar">Скачать расширение <span>↓</span></a>
+          <p class="extension-file-note">RAR ARCHIVE · NeuroGram-extension.rar</p>
         </div>
-      </div>
-    </section>
-
-
-    <section id="nft-buyback" class="section exchange-section">
-      <div class="section-head">
-        <div><div class="eyebrow">04 / NFT GIFTS BUYBACK</div><h2>Скупка NFT-подарков</h2></div>
-        <p>Предложите свои Telegram NFT-подарки для выкупа.</p>
-      </div>
-      <div class="exchange-grid">
-        <div class="exchange-panel">
-          <div class="panel-top"><span>ПРОДАЖА NFT-ПОДАРКОВ</span><span class="live-dot">● ПРИЁМ ЗАЯВОК</span></div>
-          <h3 class="wallet-title">Скупаем NFT-подарки по договорной цене — оплата в ₽ или USDT.</h3>
-          <p>Чтобы предложить подарок, напишите нам в Telegram. Мы обсудим цену и способ оплаты.</p>
-          <a class="btn primary full" href="https://t.me/NeuroGramAdmin" target="_blank" rel="noopener">Продать NFT-подарок ↗</a>
-        </div>
-        <div class="exchange-side">
-          <div class="side-icon">✦</div>
-          <h3>Оценка подарков</h3>
-          <p>Стоимость и условия выкупа согласовываются индивидуально с поддержкой.</p>
-          <ul><li><span>✓</span> Оплата в рублях</li><li><span>✓</span> Оплата в USDT</li><li><span>✓</span> Цена по договорённости</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="how" class="section how-section">
-      <div class="section-head"><div><div class="eyebrow">05 / SIMPLE PROCESS</div><h2>Как это работает</h2></div></div>
-      <div class="steps">
-        <div class="step"><span>01</span><b>Выберите услугу</b><p>Выберите обмен USDT или продажу Telegram Stars.</p></div>
-        <div class="step"><span>02</span><b>Получите реквизиты</b><p>Скопируйте адрес или перейдите по платёжной ссылке.</p></div>
-        <div class="step"><span>03</span><b>Оплатите и получите товар</b><p>После проверки операции получите выплату.</p></div>
       </div>
     </section>
   </main>
 
-  <footer class="wrap footer"><a class="brand" href="#home"><span class="brand-mark">N</span><span data-store-name>NEON STORE</span></a><span>© <span id="year"></span> · DIGITAL GOODS & EXCHANGE</span><a data-support-link href="#" target="_blank" rel="noopener">Поддержка ↗</a></footer>
-
-  <div id="toast" class="toast" role="status"></div>
+  <footer class="wrap footer">
+    <a class="brand" href="#home"><span class="brand-mark">N</span><span data-store-name>NEON STORE</span></a>
+    <span>© <span id="year"></span> · NEON STORE</span>
+    <a href="https://t.me/Neonstore_otzivi" target="_blank" rel="noopener">Отзывы ↗</a>
+  </footer>
   <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script>
+    const cfg = window.SITE_CONFIG || {};
+    document.querySelectorAll('[data-store-name]').forEach(el => el.textContent = cfg.storeName || 'NEON STORE');
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

@@ -133,3 +133,6 @@
  .extension-info{padding:28px 22px}
  .extension-video-label{left:20px;bottom:18px}
 }
+/* Embedded video guide */
+.extension-guide-video{position:relative;z-index:1;display:block;width:calc(100% - 64px);max-height:390px;aspect-ratio:16/9;object-fit:contain;border:1px solid #53729a88;border-radius:16px;background:#050a13;box-shadow:0 22px 60px #0009}
+@media(max-width:760px){.extension-guide-video{width:calc(100% - 36px);max-height:300px}}
